@@ -1,0 +1,23 @@
+# Unity
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+*.csproj
+*.sln
+*.user
+.vs/
+.vscode/
+
+# VRChat SDK。Packages/vpm-manifest.json から VCC か vpm resolve で復元する
+/Packages/com.vrchat.*/
+
+# ClientSim が保存する Persistence のデータ
+/ClientSimStorage/
+
+# Python
+__pycache__/
