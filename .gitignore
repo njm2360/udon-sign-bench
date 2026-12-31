@@ -16,6 +16,9 @@
 # VRChat SDK。Packages/vpm-manifest.json から VCC か vpm resolve で復元する
 /Packages/com.vrchat.*/
 
+# UdonSharp がコンパイルのたびに書き直す。.meta は GUID を保つために残す
+/Assets/SerializedUdonPrograms/*.asset
+
 # ClientSim が保存する Persistence のデータ
 /ClientSimStorage/
 
