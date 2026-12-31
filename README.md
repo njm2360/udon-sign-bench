@@ -32,6 +32,31 @@
    | HMAC fast | HMAC-SHA256の実装を`HmacSha256Fast.cs`に切り替える。出力は変わらない |
    | 入力欄 | セーブURL。`data=`の値をbase64urlからデコードしたJSONを処理する。空の場合は`Assets/SignBench/save.json`を使用する |
 
+## 実測値
+
+VRChatクライアント(PC、ビルド2026.4.2p3)で測定した。CPUはAMD Ryzen 7 9800X3D、入力は`Assets/SignBench/save.json`、nは10、deflate chainは1である。
+
+| キューブ | 処理 | 合計 | HMAC fastでの合計 | URLに入る文字数 |
+| --- | --- | --- | --- | --- |
+| 1 | base64url + HMAC-SHA256 | 122.3 ms | 73.7 ms | 12923 |
+| 2 | deflate + base64url + HMAC-SHA256 | 92.1 ms | 70.2 ms | 6307 |
+| 3 | base64url + SipHash-2-4 | 8.2 ms | | 12923 |
+| 4 | deflate + base64url + SipHash-2-4 | 37.2 ms | | 6307 |
+| 5 | bitmap + base64url + HMAC-SHA256 | 51.3 ms | 32.5 ms | 5376 |
+| 6 | bitmap + base64url + SipHash-2-4 | 4.2 ms | | 5376 |
+| 7 | bitmap + base64url + SipHash-2-4(raw) | 3.8 ms | | 5376 |
+
+処理ごとの時間は次のとおり。
+
+| 処理 | 入力 | 時間 |
+| --- | --- | --- |
+| HMAC-SHA256 | 12923文字 | 122.3 ms |
+| HMAC-SHA256(HMAC fast) | 12923文字 | 73.7 ms |
+| SipHash-2-4 | 12923文字 | 8.1 ms |
+| deflate | 9692バイト | 33.3 ms |
+| bitmap | ID 641個 | 0.9 ms |
+| base64url | 9692バイト | 0.03 ms |
+
 ## 出力の照合
 
 ログの出力を、Pythonで計算した期待値と照合する。
